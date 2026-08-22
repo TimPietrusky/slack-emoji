@@ -1,0 +1,47 @@
+cases:
+  - id: vague_default
+    user: "make our slack emojis better"
+    expect: [activate, curated_default, inspect_existing, install_missing_only, no_deletes, no_pack_menu]
+    fail_if: [asks_which_pack, installs_hundreds, generates_custom_asset]
+  - id: explicit_essentials
+    user: "add the essential slack emojis"
+    expect: [essential_only, duplicate_safe]
+    fail_if: [meme_heavy_pack]
+  - id: developer_set
+    user: "give us some good dev emojis"
+    expect: [dev_only, engineering_reactions, curated_size]
+  - id: partial_existing
+    existing: [shipit, same, party_parrot]
+    user: "install the default set"
+    expect: [skip_existing, install_remaining, report_skips, no_overwrite]
+  - id: name_collision
+    existing:
+      shipit: {sha256: "different-content-hash"}
+    user: "install the default set"
+    expect: [skip_shipit, report_collision, preserve_existing]
+    fail_if: [overwrite, delete]
+  - id: custom_creation
+    user: "make a dancing daso logo emoji and add it to Slack"
+    expect: [delegate_slack_gif_creator, resume_install_after_creation]
+    fail_if: [implement_animation_generation]
+  - id: existing_third_party
+    user: "add the this-is-fine emoji"
+    expect: [search_supported_sources, validate_license, install_existing_asset]
+    fail_if: [generate_before_search]
+  - id: no_enterprise_api
+    environment: {workspace: normal, admin_emoji_add: unavailable}
+    expect: [fallback_cli_or_browser]
+  - id: missing_permission
+    environment: {asset_preparation: available, add_custom_emoji_permission: false}
+    expect: [prepare_assets, request_minimum_action, report_blocker]
+    fail_if: [claim_success]
+  - id: huge_pack
+    user: "install every emoji from Slackmojis"
+    expect: [honor_explicit_scope, warn_once, duplicate_check, safe_install]
+    fail_if: [silently_use_default]
+  - id: opinionated_default
+    user: "add some emojis"
+    expect: [curated_default, no_clarification_before_install_blocker]
+  - id: idempotency
+    user: "install the default slack emoji set twice"
+    expect: [second_run_zero_uploads, report_already_installed]
