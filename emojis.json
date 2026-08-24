@@ -5,7 +5,7 @@
     "max_bytes": 131072,
     "max_width": 128,
     "max_height": 128,
-    "max_gif_frames": 60
+    "max_gif_frames": 50
   },
   "sources": {
     "slack-custom-emoji-list": {
@@ -744,24 +744,6 @@
         "height": 128,
         "frames": 27,
         "bytes": 32089
-      }
-    },
-    {
-      "name": "thankyou",
-      "tags": [
-        "essential",
-        "meme"
-      ],
-      "source": "slack-custom-emoji-list",
-      "path": "thankyou.png",
-      "sha256": "850971df72ca89fa656bb33783e0353340298fbca4be36697e164bbfb9bfe6c8",
-      "description": "Animated TY thank-you badge",
-      "spec": {
-        "format": "gif",
-        "width": 32,
-        "height": 32,
-        "frames": 60,
-        "bytes": 45550
       }
     },
     {

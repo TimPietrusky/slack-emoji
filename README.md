@@ -12,7 +12,7 @@ Install after publishing:
 npx skills add TimPietrusky/slack-emoji
 ```
 
-The default pack contains 56 curated emoji. It also supports `essential`, `dev`, `work`, `party`, and `meme` subsets, existing third-party emoji, safe upload fallbacks, and custom creation through Anthropic's `slack-gif-creator` skill.
+The default pack is the complete curated custom-emoji collection. It also supports smaller `essential`, `dev`, `work`, `party`, and `meme` subsets, existing third-party emoji, safe upload fallbacks, and custom creation through Anthropic's `slack-gif-creator` skill. Slack's built-in emoji are not part of the pack.
 
 ```bash
 npm test

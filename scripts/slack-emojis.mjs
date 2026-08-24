@@ -94,7 +94,7 @@ export async function validateManifest(manifest, { live = false } = {}) {
   const entries = manifest.emojis ?? [];
   const limits = manifest.limits ?? {};
   const names = entries.map((entry) => entry.name);
-  if (entries.length < 30 || entries.length > 60) errors.push(`default set must contain 30-60 emoji; found ${entries.length}`);
+  if (!entries.length) errors.push("manifest must contain at least one emoji");
   if (new Set(names).size !== names.length) errors.push("manifest contains duplicate emoji names");
 
   for (const [sourceId, source] of Object.entries(manifest.sources ?? {})) {

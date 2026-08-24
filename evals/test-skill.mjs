@@ -19,12 +19,11 @@ const byName = Object.fromEntries(entries.map((entry) => [entry.name, entry]));
 
 test("manifest schema and Slack constraints", async () => {
   assert.deepEqual(await validateManifest(manifest), []);
-  assert.equal(entries.length, 56);
 });
 
 test("categories remain curated subsets", () => {
   const sizes = Object.fromEntries([...TAGS].map((tag) => [tag, selectEntries(manifest, tag).length]));
-  assert.ok(Object.values(sizes).every((size) => size > 1 && size < 30), JSON.stringify(sizes));
+  assert.ok(Object.values(sizes).every((size) => size > 1 && size < entries.length), JSON.stringify(sizes));
   assert.ok(selectEntries(manifest, "dev").some((entry) => entry.name === "shipit"));
   assert.ok(!selectEntries(manifest, "essential").some((entry) => entry.name === "dumpster_fire"));
 });
@@ -48,9 +47,9 @@ test("second install is idempotent", () => {
   const adapter = new MockAdapter();
   const first = installWithAdapter(entries, adapter);
   const second = installWithAdapter(entries, adapter);
-  assert.equal(first.added.length, 56);
+  assert.equal(first.added.length, entries.length);
   assert.deepEqual(second.added, []);
-  assert.equal(second.already_installed.length, 56);
+  assert.equal(second.already_installed.length, entries.length);
 });
 
 test("eval definitions cover all required scenarios", () => {
