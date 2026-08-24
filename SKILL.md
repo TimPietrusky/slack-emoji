@@ -39,7 +39,7 @@ If Slack requires login, permission, or admin approval, prepare and summarize ev
 
 Search the manifest first, including descriptions and tags. For an absent item, search maintained public collections such as Cult of the Party Parrot, permissively licensed repository collections, and Slackmojis as discovery only. Verify the original source and license before downloading; a Slackmojis listing alone is not license evidence. Prefer pinned repository files or releases over scraped/CDN URLs.
 
-Normalize the requested name to lowercase ASCII with underscores; preserve a widely recognized name such as `shipit` or `party_parrot`. Avoid built-in Slack names. Validate PNG, JPEG, or GIF; at most 128×128, under 128 KB, and at most 50 GIF frames. Resize or optimize only when needed and keep the original attribution metadata. Check both name and content duplicates where practical.
+Normalize the requested name to lowercase ASCII with underscores; preserve a widely recognized name such as `shipit` or `party_parrot`. Avoid built-in Slack names. Before preparing an asset, enforce Slack's upload constraints: PNG, JPEG, or GIF; at most 128×128, under 128 KB, and at most 50 GIF frames. These checks prevent predictable upload failures; resize, optimize, or exclude a noncompliant asset while retaining its attribution metadata. Check both name and content duplicates where practical.
 
 ## New custom emoji
 
